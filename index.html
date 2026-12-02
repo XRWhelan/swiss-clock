@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Station Clock" />
+  <title>Swiss Railway Clock</title>
+  <style>
+    :root {
+      --bg-color: #f4f4f6;
+      --dial-bg: #ffffff;
+      --dial-border: #d8d8dc;
+      --hand-color: #141414;
+      --second-color: #d8232a;
+      --hint-color: rgba(0, 0, 0, 0.35);
+    }
+
+    body.dark {
+      --bg-color: #000000;
+      --dial-bg: #000000;
+      --dial-border: #1c1c1e;
+      --hand-color: #f2f2f7;
+      --second-color: #e5252c;
+      --hint-color: rgba(255, 255, 255, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      transition: background-color 0.35s ease;
+      cursor: pointer;
+    }
+
+    .clock-wrapper {
+      width: min(88vw, 88vh);
+      height: min(88vw, 88vh);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .dial-face {
+      fill: var(--dial-bg);
+      stroke: var(--dial-border);
+      stroke-width: 2;
+      transition: fill 0.35s ease, stroke 0.35s ease;
+    }
+
+    .tick {
+      fill: var(--hand-color);
+      transition: fill 0.35s ease;
+    }
+
+    .main-hand {
+      fill: var(--hand-color);
+      transition: fill 0.35s ease;
+    }
+
+    .second-hand {
+      fill: var(--second-color);
+      stroke: var(--second-color);
+    }
+
+    .status-toast {
+      position: fixed;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--hint-color);
+      opacity: 1;
+      transition: opacity 0.8s ease;
+      pointer-events: none;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .status-toast.hidden {
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="clock-wrapper">
+    <svg viewBox="-200 -200 400 400" id="clockSvg" aria-label="Swiss Railway Clock">
+      <!-- Clock Face -->
+      <circle class="dial-face" cx="0" cy="0" r="192" />
+
+      <!-- Minute and Hour Markers (generated via JS) -->
+      <g id="markers"></g>
+
+      <!-- Hour Hand (authentic tapered baton + counterweight) -->
+      <g id="hourHand">
+        <polygon class="main-hand" points="-7.5,38 7.5,38 5.2,-116 -5.2,-116" />
+      </g>
+
+      <!-- Minute Hand (authentic tapered baton + counterweight) -->
+      <g id="minuteHand">
+        <polygon class="main-hand" points="-5.8,44 5.8,44 3.6,-168 -3.6,-168" />
+      </g>
+
+      <!-- Red Paddle Second Hand -->
+      <g id="secondHand">
+        <!-- Counterweight & Stem -->
+        <rect class="second-hand" x="-1.6" y="-118" width="3.2" height="168" stroke="none" />
+        <!-- Iconic Dispatcher Paddle Disc -->
+        <circle class="second-hand" cx="0" cy="-118" r="14.5" stroke="none" />
+        <!-- Center Cap -->
+        <circle class="second-hand" cx="0" cy="0" r="4.5" stroke="none" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="status-toast" id="toast">Tap anywhere for OLED Dark Mode • Screen Awake Active</div>
+
+  <script>
+    // 1. Build the 60 dial markers with classic Swiss railway proportions
+    const markersGroup = document.getElementById("markers");
+    for (let i = 0; i < 60; i++) {
+      const rect = document.createElementNS("http://w3.org", "rect");
+      const isHour = i % 5 === 0;
+      const width = isHour ? 7.2 : 2.6;
+      const height = isHour ? 34 : 13;
+      const yPos = -180;
+
+      rect.setAttribute("x", -width / 2);
+      rect.setAttribute("y", yPos);
+      rect.setAttribute("width", width);
+      rect.setAttribute("height", height);
+      rect.setAttribute("class", "tick");
+      rect.setAttribute("transform", `rotate(${i * 6})`);
+      markersGroup.appendChild(rect);
+    }
+
+    // 2. Authentic stop2go animation loop (58.5s sweep + 1.5s pause at 12 o'clock)
+    const hourHand = document.getElementById("hourHand");
+    const minuteHand = document.getElementById("minuteHand");
+    const secondHand = document.getElementById("secondHand");
+
+    const SWEEP_DURATION = 58.5; // Seconds to complete 360 degrees
+
+    function updateClock() {
+      const now = new Date();
+      const ms = now.getMilliseconds();
+      const sec = now.getSeconds() + ms / 1000;
+      const min = now.getMinutes();
+      const hr = now.getHours() % 12;
+
+      // Second hand: sweeps 360° in 58.5s, pauses at 0° (12 o'clock) for 1.5s
+      let secondAngle = 0;
+      if (sec < SWEEP_DURATION) {
+        secondAngle = (sec / SWEEP_DURATION) * 360;
+      } else {
+        secondAngle = 0;
+      }
+
+      // Minute hand: snaps cleanly at the exact top of the minute (with subtle mechanical bounce)
+      let minuteProgress = min;
+      if (sec < 0.14) {
+        // Subtle 140ms mechanical snap impulse when advancing to the new minute
+        const t = sec / 0.14;
+        const overshoot = Math.sin(t * Math.PI) * 0.18;
+        minuteProgress = min + overshoot;
+      }
+      const minuteAngle = minuteProgress * 6;
+
+      // Hour hand: moves smoothly with the current discrete minute
+      const hourAngle = (hr + min / 60) * 30;
+
+      secondHand.setAttribute("transform", `rotate(${secondAngle})`);
+      minuteHand.setAttribute("transform", `rotate(${minuteAngle})`);
+      hourHand.setAttribute("transform", `rotate(${hourAngle})`);
+
+      requestAnimationFrame(updateClock);
+    }
+
+    requestAnimationFrame(updateClock);
+
+    // 3. Tap anywhere to toggle OLED Dark Mode (persists in localStorage)
+    const body = document.body;
+    const toast = document.getElementById("toast");
+
+    if (localStorage.getItem("swissClockDark") === "true") {
+      body.classList.add("dark");
+    }
+
+    let toastTimeout = setTimeout(() => toast.classList.add("hidden"), 3500);
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.add("hidden"), 2200);
+    }
+
+    body.addEventListener("click", () => {
+      body.classList.toggle("dark");
+      const isDark = body.classList.contains("dark");
+      localStorage.setItem("swissClockDark", isDark);
+      showToast(isDark ? "OLED Dark Mode" : "Station White Mode");
+      requestWakeLock(); // Also ensures wake lock activates on user gesture
+    });
+
+    // 4. Screen Wake Lock API (keeps iPhone screen on while unplugged)
+    let wakeLock = null;
+
+    async function requestWakeLock() {
+      if ("wakeLock" in navigator) {
+        try {
+          wakeLock = await navigator.wakeLock.request("screen");
+        } catch (err) {
+          // Will automatically retry on next tap or visibility change
+        }
+      }
+    }
+
+    requestWakeLock();
+
+    // Re-acquire wake lock automatically if you switch apps and come back
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        requestWakeLock();
+      }
+    });
+  </script>
+</body>
+</html>
