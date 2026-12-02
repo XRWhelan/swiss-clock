@@ -79,6 +79,14 @@
       fill: var(--second-color);
     }
 
+    /* Hardware-accelerated rotation around SVG origin (0,0) for iOS Safari */
+    #hourHand,
+    #minuteHand,
+    #secondHand {
+      transform-origin: 0px 0px;
+      will-change: transform;
+    }
+
     .status-toast {
       position: fixed;
       bottom: max(20px, env(safe-area-inset-bottom));
@@ -191,7 +199,7 @@
         <polygon class="main-hand" points="-5.8,44 5.8,44 3.6,-168 -3.6,-168" />
       </g>
 
-      <!-- Red Paddle Second Hand (Stem + Dispatcher Disc + Center Cap) -->
+      <!-- Red Paddle Second Hand -->
       <g id="secondHand">
         <rect class="second-hand" x="-1.6" y="-118" width="3.2" height="168" />
         <circle class="second-hand" cx="0" cy="-118" r="14.5" />
@@ -203,7 +211,3 @@
   <div class="status-toast" id="toast">Tap anywhere for OLED Dark Mode • Screen Awake Active</div>
 
   <script>
-    const hourHand = document.getElementById("hourHand");
-    const minuteHand = document.getElementById("minuteHand");
-    const secondHand = document.getElementById("secondHand");
-    const SWEEP_DURATION = 58.5;
