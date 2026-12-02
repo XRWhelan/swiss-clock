@@ -68,7 +68,12 @@
       transition: fill 0.35s ease, stroke 0.35s ease;
     }
 
-    .tick {
+    .hour-mark {
+      fill: var(--hand-color);
+      transition: fill 0.35s ease;
+    }
+
+    .minute-mark {
       fill: var(--hand-color);
       transition: fill 0.35s ease;
     }
@@ -106,11 +111,95 @@
 <body>
   <div class="clock-wrapper">
     <svg viewBox="-200 -200 400 400" id="clockSvg" aria-label="Swiss Railway Clock">
-      <!-- Clock Face -->
+      <!-- Outer Bezel / Dial Face -->
       <circle class="dial-face" cx="0" cy="0" r="192" />
 
-      <!-- Minute and Hour Markers (generated via JS) -->
-      <g id="markers"></g>
+      <!-- All 60 Explicit Markings (12 Bold Hour Batons + 48 Slim Minute Ticks) -->
+      <g id="dialMarkings">
+        <!-- 12 o'clock -->
+        <rect class="hour-mark" x="-4" y="-182" width="8" height="36" transform="rotate(0)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(6)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(12)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(18)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(24)" />
+
+        <!-- 1 o'clock -->
+        <rect class="hour-mark" x="-4" y="-182" width="8" height="36" transform="rotate(30)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(36)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(42)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(48)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(54)" />
+
+        <!-- 2 o'clock -->
+        <rect class="hour-mark" x="-4" y="-182" width="8" height="36" transform="rotate(60)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(66)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(72)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(78)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(84)" />
+
+        <!-- 3 o'clock -->
+        <rect class="hour-mark" x="-4" y="-182" width="8" height="36" transform="rotate(90)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(96)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(102)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(108)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(114)" />
+
+        <!-- 4 o'clock -->
+        <rect class="hour-mark" x="-4" y="-182" width="8" height="36" transform="rotate(120)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(126)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(132)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(138)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(144)" />
+
+        <!-- 5 o'clock -->
+        <rect class="hour-mark" x="-4" y="-182" width="8" height="36" transform="rotate(150)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(156)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(162)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(168)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(174)" />
+
+        <!-- 6 o'clock -->
+        <rect class="hour-mark" x="-4" y="-182" width="8" height="36" transform="rotate(180)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(186)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(192)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(198)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(204)" />
+
+        <!-- 7 o'clock -->
+        <rect class="hour-mark" x="-4" y="-182" width="8" height="36" transform="rotate(210)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(216)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(222)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(228)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(234)" />
+
+        <!-- 8 o'clock -->
+        <rect class="hour-mark" x="-4" y="-182" width="8" height="36" transform="rotate(240)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(246)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(252)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(258)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(264)" />
+
+        <!-- 9 o'clock -->
+        <rect class="hour-mark" x="-4" y="-182" width="8" height="36" transform="rotate(270)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(276)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(282)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(288)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(294)" />
+
+        <!-- 10 o'clock -->
+        <rect class="hour-mark" x="-4" y="-182" width="8" height="36" transform="rotate(300)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(306)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(312)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(318)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(324)" />
+
+        <!-- 11 o'clock -->
+        <rect class="hour-mark" x="-4" y="-182" width="8" height="36" transform="rotate(330)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(336)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(342)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(348)" />
+        <rect class="minute-mark" x="-1.4" y="-182" width="2.8" height="14" transform="rotate(354)" />
+      </g>
 
       <!-- Hour Hand (authentic tapered baton + counterweight) -->
       <g id="hourHand">
@@ -125,126 +214,3 @@
       <!-- Red Paddle Second Hand -->
       <g id="secondHand">
         <!-- Counterweight & Stem -->
-        <rect class="second-hand" x="-1.6" y="-118" width="3.2" height="168" stroke="none" />
-        <!-- Iconic Dispatcher Paddle Disc -->
-        <circle class="second-hand" cx="0" cy="-118" r="14.5" stroke="none" />
-        <!-- Center Cap -->
-        <circle class="second-hand" cx="0" cy="0" r="4.5" stroke="none" />
-      </g>
-    </svg>
-  </div>
-
-  <div class="status-toast" id="toast">Tap anywhere for OLED Dark Mode • Screen Awake Active</div>
-
-  <script>
-    // 1. Build the 60 dial markers with classic Swiss railway proportions
-    const markersGroup = document.getElementById("markers");
-    for (let i = 0; i < 60; i++) {
-      const rect = document.createElementNS("http://w3.org", "rect");
-      const isHour = i % 5 === 0;
-      const width = isHour ? 7.2 : 2.6;
-      const height = isHour ? 34 : 13;
-      const yPos = -180;
-
-      rect.setAttribute("x", -width / 2);
-      rect.setAttribute("y", yPos);
-      rect.setAttribute("width", width);
-      rect.setAttribute("height", height);
-      rect.setAttribute("class", "tick");
-      rect.setAttribute("transform", `rotate(${i * 6})`);
-      markersGroup.appendChild(rect);
-    }
-
-    // 2. Authentic stop2go animation loop (58.5s sweep + 1.5s pause at 12 o'clock)
-    const hourHand = document.getElementById("hourHand");
-    const minuteHand = document.getElementById("minuteHand");
-    const secondHand = document.getElementById("secondHand");
-
-    const SWEEP_DURATION = 58.5; // Seconds to complete 360 degrees
-
-    function updateClock() {
-      const now = new Date();
-      const ms = now.getMilliseconds();
-      const sec = now.getSeconds() + ms / 1000;
-      const min = now.getMinutes();
-      const hr = now.getHours() % 12;
-
-      // Second hand: sweeps 360° in 58.5s, pauses at 0° (12 o'clock) for 1.5s
-      let secondAngle = 0;
-      if (sec < SWEEP_DURATION) {
-        secondAngle = (sec / SWEEP_DURATION) * 360;
-      } else {
-        secondAngle = 0;
-      }
-
-      // Minute hand: snaps cleanly at the exact top of the minute (with subtle mechanical bounce)
-      let minuteProgress = min;
-      if (sec < 0.14) {
-        // Subtle 140ms mechanical snap impulse when advancing to the new minute
-        const t = sec / 0.14;
-        const overshoot = Math.sin(t * Math.PI) * 0.18;
-        minuteProgress = min + overshoot;
-      }
-      const minuteAngle = minuteProgress * 6;
-
-      // Hour hand: moves smoothly with the current discrete minute
-      const hourAngle = (hr + min / 60) * 30;
-
-      secondHand.setAttribute("transform", `rotate(${secondAngle})`);
-      minuteHand.setAttribute("transform", `rotate(${minuteAngle})`);
-      hourHand.setAttribute("transform", `rotate(${hourAngle})`);
-
-      requestAnimationFrame(updateClock);
-    }
-
-    requestAnimationFrame(updateClock);
-
-    // 3. Tap anywhere to toggle OLED Dark Mode (persists in localStorage)
-    const body = document.body;
-    const toast = document.getElementById("toast");
-
-    if (localStorage.getItem("swissClockDark") === "true") {
-      body.classList.add("dark");
-    }
-
-    let toastTimeout = setTimeout(() => toast.classList.add("hidden"), 3500);
-
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.remove("hidden");
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => toast.classList.add("hidden"), 2200);
-    }
-
-    body.addEventListener("click", () => {
-      body.classList.toggle("dark");
-      const isDark = body.classList.contains("dark");
-      localStorage.setItem("swissClockDark", isDark);
-      showToast(isDark ? "OLED Dark Mode" : "Station White Mode");
-      requestWakeLock(); // Also ensures wake lock activates on user gesture
-    });
-
-    // 4. Screen Wake Lock API (keeps iPhone screen on while unplugged)
-    let wakeLock = null;
-
-    async function requestWakeLock() {
-      if ("wakeLock" in navigator) {
-        try {
-          wakeLock = await navigator.wakeLock.request("screen");
-        } catch (err) {
-          // Will automatically retry on next tap or visibility change
-        }
-      }
-    }
-
-    requestWakeLock();
-
-    // Re-acquire wake lock automatically if you switch apps and come back
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") {
-        requestWakeLock();
-      }
-    });
-  </script>
-</body>
-</html>
